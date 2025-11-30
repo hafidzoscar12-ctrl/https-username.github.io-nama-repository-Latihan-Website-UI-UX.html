@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karang Taruna - Organisasi Pemuda Desa Maju Jaya</title>
+
+    <!-- ==================== STYLESHEET ==================== -->
+    <style>
+        /* ===== VARIABLES & RESET ===== */
+        :root {
+            --primary: #2c5aa0;
+            --secondary: #28a745;
+            --accent: #ffc107;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ===== BASE STYLES ===== */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        /* ===== HEADER STYLES ===== */
+        .header {
+            background: linear-gradient(135deg, var(--primary), #1e3d6f);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header__content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo__icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        .logo__text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        /* ===== NAVIGATION STYLES ===== */
+        .nav {
+            background-color: var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav__container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav__list {
+            list-style-type: none;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .nav__link {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav__link:hover,
+        .nav__link--active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-bottom: 3px solid var(--accent);
+        }
+
+        /* ===== MAIN CONTENT STYLES ===== */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            display: none;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section--active {
+            display: block;
+        }
+
+        .section__title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ===== COMPONENT STYLES ===== */
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn--primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn--success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn--danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        /* ===== FORM STYLES ===== */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(44, 90, 160, 0.2);
+        }
+
+        /* ===== TABLE STYLES ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--light);
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 10px 15px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* ===== CARD CONTAINER ===== */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* ===== ADMIN PANEL ===== */
+        .admin-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .admin-card {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .admin-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .admin-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* ===== MESSAGE STYLES ===== */
+        .message {
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message--success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message--error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* ===== RESPONSIVE STYLES ===== */
+        @media (max-width: 768px) {
+            .header__content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .nav__list {
+                flex-direction: column;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== UTILITY CLASSES ===== */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+    </style>
+
+    <!-- ==================== EXTERNAL DEPENDENCIES ==================== -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- ==================== HEADER SECTION ==================== -->
+    <header class="header" role="banner">
+        <div class="header__content">
+            <div class="logo">
+                <div class="logo__icon">
+                    <i class="fas fa-users" aria-hidden="true"></i>
+                </div>
+                <div class="logo__text">
+                    <h1>Karang Taruna Desa Maju Jaya</h1>
+                    <p>Bersatu Membangun Generasi Muda Berkualitas</p>
+                </div>
+            </div>
+            <div class="header__actions">
+                <span id="userGreeting" class="hidden" style="color: white; margin-right: 15px;"></span>
+                <button id="loginBtn" class="btn" onclick="navigation.showSection('login')">
+                    <i class="fas fa-sign-in-alt" aria-hidden="true"></i> Login Admin
+                </button>
+                <button id="logoutBtn" class="btn btn--danger hidden" onclick="auth.logout()">
+                    <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== NAVIGATION SECTION ==================== -->
+    <nav class="nav" role="navigation">
+        <div class="nav__container">
+            <ul class="nav__list">
+                <li>
+                    <a href="#" class="nav__link nav__link--active" onclick="navigation.showSection('beranda')">
+                        <i class="fas fa-home" aria-hidden="true"></i> Beranda
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav__link" onclick="navigation.showSection('profil')">
+                        <i class="fas fa-info-circle" aria-hidden="true"></i> Profil
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav__link" onclick="navigation.showSection('program')">
+                        <i class="fas fa-calendar-alt" aria-hidden="true"></i> Program
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav__link" onclick="navigation.showSection('pendataan')">
+                        <i class="fas fa-user-plus" aria-hidden="true"></i> Pendataan
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav__link" onclick="navigation.showSection('limbah')">
+                        <i class="fas fa-recycle" aria-hidden="true"></i> Pengelolaan Limbah
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="nav__link" onclick="navigation.showSection('galeri')">
+                        <i class="fas fa-images" aria-hidden="true"></i> Galeri
+                    </a>
+                </li>
+                <li id="adminNav" class="hidden">
+                    <a href="#" class="nav__link" onclick="navigation.showSection('manajemen')">
+                        <i class="fas fa-cogs" aria-hidden="true"></i> Manajemen
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ==================== MAIN CONTENT SECTION ==================== -->
+    <main class="container" role="main">
+        <!-- ===== BERANDA SECTION ===== -->
+        <section id="beranda" class="section section--active" aria-labelledby="beranda-title">
+            <h2 id="beranda-title" class="section__title">
+                <i class="fas fa-home" aria-hidden="true"></i> Halaman Beranda
+            </h2>
+            <div class="hero">
+                <h2>Selamat Datang di Karang Taruna</h2>
+                <p>Organisasi pemuda yang berkomitmen untuk membangun generasi muda yang aktif, kreatif, dan
+                    berkontribusi bagi masyarakat.</p>
+                <button class="btn" onclick="navigation.showSection('pendataan')">Gabung Sekarang</button>
+            </div>
+
+            <h2 class="section__title"><i class="fas fa-bullhorn"></i> Pengumuman Terbaru</h2>
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+                    </div>
+                    <div class="card-content">
+                        <h3>Program Bank Sampah Karang Taruna</h3>
+                        <p>Program terbaru pengelolaan limbah rumah tangga dengan sistem bank sampah. Dapatkan manfaat
+                            ekonomi dari sampah yang terpilah.</p>
+                        <a href="#" class="btn btn--primary" style="margin-top: 15px;"
+                            onclick="navigation.showSection('limbah')">Info Lengkap</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+                    </div>
+                    <div class="card-content">
+                        <h3>Pelatihan Pengolahan Sampah</h3>
+                        <p>Pendaftaran dibuka untuk pelatihan pengolahan sampah organik menjadi kompos dan kerajinan
+                            dari sampah anorganik.</p>
+                        <a href="#" class="btn btn--primary" style="margin-top: 15px;"
+                            onclick="navigation.showSection('program')">Daftar Sekarang</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+                    </div>
+                    <div class="card-content">
+                        <h3>Kompetisi Inovasi Pengelolaan Limbah</h3>
+                        <p>Persiapkan inovasi terbaik Anda untuk kompetisi pengelolaan limbah tingkat desa. Hadiah
+                            menarik menanti!</p>
+                        <a href="#" class="btn btn--primary" style="margin-top: 15px;">Lihat Jadwal</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROFIL ORGANISASI SECTION ===== -->
+        <section id="profil" class="section" aria-labelledby="profil-title">
+            <h2 id="profil-title" class="section__title">
+                <i class="fas fa-info-circle" aria-hidden="true"></i> Profil Organisasi
+            </h2>
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-content">
+                        <h3><i class="fas fa-eye"></i> Visi</h3>
+                        <p>Mewujudkan generasi muda yang mandiri, berdaya saing, berakhlak mulia, dan mampu
+                            berkontribusi aktif dalam pembangunan masyarakat.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h3><i class="fas fa-bullseye"></i> Misi</h3>
+                        <ul style="padding-left: 20px; margin-top: 10px;">
+                            <li>Meningkatkan kualitas sumber daya pemuda melalui berbagai pelatihan dan pendidikan</li>
+                            <li>Mengembangkan jiwa kepemimpinan dan entrepreneurship di kalangan pemuda</li>
+                            <li>Melestarikan dan mengembangkan nilai-nilai budaya lokal</li>
+                            <li>Mendorong partisipasi aktif pemuda dalam pembangunan masyarakat</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px; color: var(--primary);"><i class="fas fa-users"></i> Struktur Pengurus</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Jabatan</th>
+                        <th>Nama</th>
+                        <th>Kontak</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ketua</td>
+                        <td>Ahmad Fauzi</td>
+                        <td>0812-3456-7890</td>
+                    </tr>
+                    <tr>
+                        <td>Wakil Ketua</td>
+                        <td>Siti Rahayu</td>
+                        <td>0813-4567-8901</td>
+                    </tr>
+                    <tr>
+                        <td>Sekretaris</td>
+                        <td>Budi Santoso</td>
+                        <td>0814-5678-9012</td>
+                    </tr>
+                    <tr>
+                        <td>Bendahara</td>
+                        <td>Dewi Lestari</td>
+                        <td>0815-6789-0123</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ===== PROGRAM KEGIATAN SECTION ===== -->
+        <section id="program" class="section" aria-labelledby="program-title">
+            <h2 id="program-title" class="section__title">
+                <i class="fas fa-calendar-alt" aria-hidden="true"></i> Program Kegiatan
+            </h2>
+            <p>Kami memiliki berbagai program kegiatan yang dirancang untuk mengembangkan potensi pemuda di berbagai
+                bidang:</p>
+
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+                    </div>
+                    <div class="card-content">
+                        <h3><i class="fas fa-graduation-cap"></i> Pendidikan & Pelatihan</h3>
+                        <ul>
+                            <li>Kursus komputer dan teknologi</li>
+                            <li>Pelatihan kewirausahaan</li>
+                            <li>Bimbingan belajar untuk pelajar</li>
+                            <li>Workshop keterampilan hidup</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1559027615-cd4628902d4a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+                    </div>
+                    <div class="card-content">
+                        <h3><i class="fas fa-hands-helping"></i> Sosial & Lingkungan</h3>
+                        <ul>
+                            <li>Bakti sosial masyarakat</li>
+                            <li>Program peduli lingkungan</li>
+                            <li>Donasi untuk yang membutuhkan</li>
+                            <li>Kampanye anti narkoba</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+                    </div>
+                    <div class="card-content">
+                        <h3><i class="fas fa-futbol"></i> Olahraga & Kesenian</h3>
+                        <ul>
+                            <li>Turnamen olahraga rutin</li>
+                            <li>Pagelaran seni budaya</li>
+                            <li>Kelompok musik dan teater</li>
+                            <li>Festival pemuda kreatif</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px; color: var(--primary);"><i class="fas fa-calendar-check"></i> Jadwal Kegiatan
+                Bulan Ini</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kegiatan</th>
+                        <th>Tanggal</th>
+                        <th>Lokasi</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Pelatihan Komputer Dasar</td>
+                        <td>5 November 2023</td>
+                        <td>Balai Desa</td>
+                        <td><span style="color: green;">Selesai</span></td>
+                    </tr>
+                    <tr>
+                        <td>Bakti Sosial Kebersihan</td>
+                        <td>12 November 2023</td>
+                        <td>Lapangan Utama</td>
+                        <td><span style="color: green;">Selesai</span></td>
+                    </tr>
+                    <tr>
+                        <td>Turnamen Sepak Bola</td>
+                        <td>19 November 2023</td>
+                        <td>Lapangan Sepak Bola</td>
+                        <td><span style="color: orange;">Berlangsung</span></td>
+                    </tr>
+                    <tr>
+                        <td>Workshop Kewirausahaan</td>
+                        <td>26 November 2023</td>
+                        <td>Aula Kantor Desa</td>
+                        <td><span style="color: blue;">Akan Datang</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ===== PENDATAAN ANGGOTA SECTION ===== -->
+        <section id="pendataan" class="section" aria-labelledby="pendataan-title">
+            <h2 id="pendataan-title" class="section__title">
+                <i class="fas fa-user-plus" aria-hidden="true"></i> Pendataan Anggota
+            </h2>
+            <p>Bergabunglah dengan Karang Taruna kami untuk mengembangkan potensi diri dan berkontribusi bagi
+                masyarakat.</p>
+
+            <div id="registrationMessage" class="message"></div>
+
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" name="nama" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telepon">Nomor Telepon</label>
+                    <input type="tel" id="telepon" name="telepon" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="alamat">Alamat</label>
+                    <textarea id="alamat" name="alamat" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="tanggal_lahir">Tanggal Lahir</label>
+                    <input type="date" id="tanggal_lahir" name="tanggal_lahir" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="pendidikan">Pendidikan Terakhir</label>
+                    <select id="pendidikan" name="pendidikan" required>
+                        <option value="">Pilih Pendidikan</option>
+                        <option value="SD">SD</option>
+                        <option value="SMP">SMP</option>
+                        <option value="SMA">SMA/SMK</option>
+                        <option value="D3">Diploma (D3)</option>
+                        <option value="S1">Sarjana (S1)</option>
+                        <option value="S2">Magister (S2)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="minat">Bidang Minat</label>
+                    <select id="minat" name="minat" required>
+                        <option value="">Pilih Minat</option>
+                        <option value="pendidikan">Pendidikan & Pelatihan</option>
+                        <option value="sosial">Sosial & Lingkungan</option>
+                        <option value="olahraga">Olahraga</option>
+                        <option value="seni">Seni & Budaya</option>
+                        <option value="kewirausahaan">Kewirausahaan</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn--primary"><i class="fas fa-user-plus"></i> Daftar Sekarang</button>
+            </form>
+
+            <h3 style="margin-top: 40px; color: var(--primary);"><i class="fas fa-list"></i> Daftar Anggota Terdaftar
+            </h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>Email</th>
+                        <th>Telepon</th>
+                        <th>Bidang Minat</th>
+                    </tr>
+                </thead>
+                <tbody id="membersTable">
+                    <tr>
+                        <td>Ahmad Fauzi</td>
+                        <td>ahmad@example.com</td>
+                        <td>0812-3456-7890</td>
+                        <td>Kewirausahaan</td>
+                    </tr>
+                    <tr>
+                        <td>Siti Rahayu</td>
+                        <td>siti@example.com</td>
+                        <td>0813-4567-8901</td>
+                        <td>Pendidikan</td>
+                    </tr>
+                    <tr>
+                        <td>Budi Santoso</td>
+                        <td>budi@example.com</td>
+                        <td>0814-5678-9012</td>
+                        <td>Olahraga</td>
+                    </tr>
+                    <tr>
+                        <td>Dewi Lestari</td>
+                        <td>dewi@example.com</td>
+                        <td>0815-6789-0123</td>
+                        <td>Seni & Budaya</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ===== PENGELOLAAN LIMBAH SECTION ===== -->
+        <section id="limbah" class="section" aria-labelledby="limbah-title">
+            <h2 id="limbah-title" class="section__title">
+                <i class="fas fa-recycle" aria-hidden="true"></i> Pengelolaan Limbah
+            </h2>
+            <p>Program pengelolaan limbah Karang Taruna bertujuan untuk menciptakan lingkungan yang bersih, sehat, dan
+                berkelanjutan melalui pengolahan sampah yang tepat.</p>
+
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('hhttps://unsplash.com/id/foto/pantai-berpasir-dengan-pohon-palem-dan-perairan-ZHQU92sMXuUttps://images.unsplash.com/photo-1587332066588-05c04643572e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+                    </div>
+                    <div class="card-content">
+                        <h3><i class="fas fa-piggy-bank"></i> Bank Sampah</h3>
+                        <p>Sistem pengelolaan sampah dengan prinsip 3R (Reduce, Reuse, Recycle) yang memberikan nilai
+                            ekonomis bagi masyarakat.</p>
+                        <ul style="margin-top: 10px;">
+                            <li>Pemilahan sampah organik dan anorganik</li>
+                            <li>Penimbangan dan pencatatan sampah</li>
+                            <li>Penukaran sampah dengan tabungan</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+                    </div>
+                    <div class="card-content">
+                        <h3><i class="fas fa-leaf"></i> Komposting</h3>
+                        <p>Pengolahan sampah organik menjadi kompos yang bernilai guna untuk pertanian dan perkebunan.
+                        </p>
+                        <ul style="margin-top: 10px;">
+                            <li>Sampah dapur dan kebun</li>
+                            <li>Proses fermentasi alami</li>
+                            <li>Pemanfaatan untuk tanaman</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1587332066588-05c04643572e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+                    </div>
+                    <div class="card-content">
+                        <h3><i class="fas fa-hands"></i> Daur Ulang Kreatif</h3>
+                        <p>Mengubah sampah anorganik menjadi produk kerajinan yang memiliki nilai jual dan estetika.</p>
+                        <ul style="margin-top: 10px;">
+                            <li>Plastik bekas menjadi tas</li>
+                            <li>Kertas daur ulang</li>
+                            <li>Kerajinan dari botol plastik</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px; color: var(--primary);"><i class="fas fa-chart-line"></i> Statistik Pengelolaan
+                Limbah</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Jenis Limbah</th>
+                        <th>Jumlah Terkumpul (kg)</th>
+                        <th>Nilai Ekonomi (Rp)</th>
+                        <th>Pengurangan CO2 (kg)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Plastik</td>
+                        <td>150</td>
+                        <td>750.000</td>
+                        <td>300</td>
+                    </tr>
+                    <tr>
+                        <td>Kertas</td>
+                        <td>80</td>
+                        <td>240.000</td>
+                        <td>160</td>
+                    </tr>
+                    <tr>
+                        <td>Organik (Kompos)</td>
+                        <td>300</td>
+                        <td>450.000</td>
+                        <td>600</td>
+                    </tr>
+                    <tr>
+                        <td>Logam</td>
+                        <td>50</td>
+                        <td>400.000</td>
+                        <td>100</td>
+                    </tr>
+                    <tr>
+                        <td>Kaca</td>
+                        <td>40</td>
+                        <td>120.000</td>
+                        <td>80</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="margin-top: 30px; background-color: #e8f5e9; padding: 20px; border-radius: 8px;">
+                <h3 style="color: var(--primary); margin-bottom: 15px;"><i class="fas fa-info-circle"></i> Cara
+                    Bergabung dengan Program Bank Sampah</h3>
+                <ol style="padding-left: 20px;">
+                    <li>Daftarkan diri di pengurus Karang Taruna</li>
+                    <li>Dapatkan kartu anggota bank sampah</li>
+                    <li>Pilah sampah di rumah sesuai kategori</li>
+                    <li>Bawa sampah ke bank sampah setiap hari Sabtu</li>
+                    <li>Dapatkan tabungan dari sampah yang disetor</li>
+                </ol>
+            </div>
+
+            <!-- Form untuk mencatat setoran sampah (hanya untuk admin) -->
+            <div id="adminLimbahSection" class="hidden" style="margin-top: 40px;">
+                <h3 style="color: var(--primary);"><i class="fas fa-edit"></i> Input Data Setoran Sampah (Admin)</h3>
+                <div id="limbahMessage" class="message"></div>
+
+                <form id="limbahForm">
+                    <div class="form-group">
+                        <label for="nama_penyetor">Nama Penyetor</label>
+                        <input type="text" id="nama_penyetor" name="nama_penyetor" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jenis_limbah">Jenis Limbah</label>
+                        <select id="jenis_limbah" name="jenis_limbah" required>
+                            <option value="">Pilih Jenis Limbah</option>
+                            <option value="plastik">Plastik</option>
+                            <option value="kertas">Kertas</option>
+                            <option value="organik">Organik</option>
+                            <option value="logam">Logam</option>
+                            <option value="kaca">Kaca</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="berat">Berat (kg)</label>
+                        <input type="number" id="berat" name="berat" step="0.1" min="0.1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tanggal_setor">Tanggal Setor</label>
+                        <input type="date" id="tanggal_setor" name="tanggal_setor" required>
+                    </div>
+
+                    <button type="submit" class="btn btn--success"><i class="fas fa-save"></i> Simpan Data</button>
+                </form>
+
+                <h3 style="margin-top: 40px; color: var(--primary);"><i class="fas fa-list"></i> Data Setoran Sampah
+                </h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama Penyetor</th>
+                            <th>Jenis Limbah</th>
+                            <th>Berat (kg)</th>
+                            <th>Tanggal Setor</th>
+                            <th>Nilai (Rp)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="limbahTable">
+                        <!-- Data akan diisi secara dinamis -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===== GALERI SECTION ===== -->
+        <section id="galeri" class="section" aria-labelledby="galeri-title">
+            <h2 id="galeri-title" class="section__title">
+                <i class="fas fa-images" aria-hidden="true"></i> Galeri Kegiatan
+            </h2>
+            <p>Rekam jejak kegiatan Karang Taruna dalam membangun masyarakat dan mengembangkan potensi pemuda.</p>
+
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+                    </div>
+                    <div class="card-content">
+                        <h3>Bakti Sosial Peduli Lingkungan</h3>
+                        <p>Kegiatan membersihkan lingkungan dan penanaman pohon di area publik.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+                    </div>
+                    <div class="card-content">
+                        <h3>Pelatihan Kewirausahaan</h3>
+                        <p>Pemuda belajar membuat produk kreatif dan strategi pemasaran.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"
+                        style="background-image: url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+                    </div>
+                    <div class="card-content">
+                        <h3>Turnamen Olahraga</h3>
+                        <p>Kompetisi sehat antar pemuda untuk mempererat persaudaraan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SISTEM MANAJEMEN SECTION ===== -->
+        <section id="manajemen" class="section" aria-labelledby="manajemen-title">
+            <h2 id="manajemen-title" class="section__title">
+                <i class="fas fa-cogs" aria-hidden="true"></i> Sistem Manajemen
+            </h2>
+            <p>Halaman ini untuk mengelola anggota, kegiatan, dan laporan. (Fitur ini memerlukan akses admin.)</p>
+
+            <div id="adminMessage" class="message"></div>
+
+            <div class="admin-panel">
+                <div class="admin-card">
+                    <i class="fas fa-users-cog"></i>
+                    <h3>Kelola Anggota</h3>
+                    <p>Manajemen data anggota, verifikasi, dan pembaruan informasi.</p>
+                    <button class="btn" style="margin-top: 15px;" onclick="admin.showMemberManagement()">Akses</button>
+                </div>
+                <div class="admin-card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Kelola Kegiatan</h3>
+                    <p>Perencanaan, penjadwalan, dan monitoring program kegiatan.</p>
+                    <button class="btn" style="margin-top: 15px;"
+                        onclick="admin.showActivityManagement()">Akses</button>
+                </div>
+                <div class="admin-card">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Laporan & Analitik</h3>
+                    <p>Data statistik dan laporan perkembangan organisasi.</p>
+                    <button class="btn" style="margin-top: 15px;" onclick="admin.showReports()">Akses</button>
+                </div>
+                <div class="admin-card">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <h3>Manajemen Keuangan</h3>
+                    <p>Pencatatan pemasukan, pengeluaran, dan laporan keuangan.</p>
+                    <button class="btn" style="margin-top: 15px;" onclick="admin.showFinanceManagement()">Akses</button>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px; color: var(--primary);"><i class="fas fa-chart-line"></i> Statistik Anggota
+            </h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bidang Minat</th>
+                        <th>Jumlah Anggota</th>
+                        <th>Persentase</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Pendidikan & Pelatihan</td>
+                        <td>45</td>
+                        <td>30%</td>
+                    </tr>
+                    <tr>
+                        <td>Sosial & Lingkungan</td>
+                        <td>35</td>
+                        <td>23%</td>
+                    </tr>
+                    <tr>
+                        <td>Olahraga</td>
+                        <td>40</td>
+                        <td>27%</td>
+                    </tr>
+                    <tr>
+                        <td>Seni & Budaya</td>
+                        <td>20</td>
+                        <td>13%</td>
+                    </tr>
+                    <tr>
+                        <td>Kewirausahaan</td>
+                        <td>10</td>
+                        <td>7%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ===== LOGIN SECTION ===== -->
+        <section id="login" class="section" aria-labelledby="login-title">
+            <h2 id="login-title" class="section__title">
+                <i class="fas fa-sign-in-alt" aria-hidden="true"></i> Login Admin
+            </h2>
+            <p>Masuk ke sistem manajemen Karang Taruna dengan akun terdaftar.</p>
+
+            <div id="loginMessage" class="message"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <button type="submit" class="btn btn--primary"><i class="fas fa-sign-in-alt"></i> Login</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 20px;">
+                <a href="#" style="color: var(--primary);">Lupa password?</a>
+            </p>
+
+            <div style="margin-top: 30px; background-color: #fff3cd; padding: 15px; border-radius: 5px;">
+                <h4 style="color: #856404; margin-bottom: 10px;">Info Login untuk Testing:</h4>
+                <p><strong>Username:</strong> admin</p>
+                <p><strong>Password:</strong> admin123</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER SECTION ==================== -->
+    <footer class="footer" role="contentinfo"
+        style="background-color: var(--dark); color: white; text-align: center; padding: 20px; margin-top: 50px;">
+        <div class="footer__content">
+            <p>&copy; 2023 Karang Taruna Desa Maju Jaya. Semua hak dilindungi.</p>
+            <div class="social-links" style="display: flex; gap: 15px; justify-content: center; margin-top: 15px;">
+                <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-facebook"></i></a>
+                <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-twitter"></i></a>
+                <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p style="margin-top: 15px;">Email: karangtaruna@desamajujaya.id | Telepon: (021) 1234-5678</p>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT MODULES ==================== -->
+    <script>
+        /**
+         * MODULE: Auth
+         * Handles user authentication and authorization
+         */
+        const auth = (() => {
+            // Private variables
+            const validUsers = [
+                { username: 'admin', password: 'admin123', name: 'Administrator' },
+                { username: 'pengurus', password: 'pengurus123', name: 'Pengurus Karang Taruna' }
+            ];
+
+            // Public methods
+            return {
+                /**
+                 * Attempts to log in a user
+                 * @param {string} username - The username
+                 * @param {string} password - The password
+                 * @returns {boolean} - Login success status
+                 */
+                login(username, password) {
+                    const user = validUsers.find(u => u.username === username && u.password === password);
+
+                    if (user) {
+                        // Save user data to localStorage
+                        localStorage.setItem('karangTaruna_user', JSON.stringify(user));
+                        this.updateUI();
+                        return true;
+                    }
+
+                    return false;
+                },
+
+                /**
+                 * Logs out the current user
+                 */
+                logout() {
+                    localStorage.removeItem('karangTaruna_user');
+                    this.updateUI();
+                    navigation.showSection('beranda');
+                },
+
+                /**
+                 * Checks if a user is currently logged in
+                 * @returns {boolean} - Login status
+                 */
+                isLoggedIn() {
+                    return localStorage.getItem('karangTaruna_user') !== null;
+                },
+
+                /**
+                 * Gets the current user data
+                 * @returns {Object|null} - User data or null if not logged in
+                 */
+                getCurrentUser() {
+                    const userData = localStorage.getItem('karangTaruna_user');
+                    return userData ? JSON.parse(userData) : null;
+                },
+
+                /**
+                 * Updates the UI based on login status
+                 */
+                updateUI() {
+                    const user = this.getCurrentUser();
+                    const loginBtn = document.getElementById('loginBtn');
+                    const logoutBtn = document.getElementById('logoutBtn');
+                    const userGreeting = document.getElementById('userGreeting');
+                    const adminNav = document.getElementById('adminNav');
+                    const adminLimbahSection = document.getElementById('adminLimbahSection');
+
+                    if (user) {
+                        // User is logged in
+                        loginBtn.classList.add('hidden');
+                        logoutBtn.classList.remove('hidden');
+                        userGreeting.textContent = `Halo, ${user.name}`;
+                        userGreeting.classList.remove('hidden');
+                        adminNav.classList.remove('hidden');
+                        adminLimbahSection.classList.remove('hidden');
+                    } else {
+                        // User is not logged in
+                        loginBtn.classList.remove('hidden');
+                        logoutBtn.classList.add('hidden');
+                        userGreeting.classList.add('hidden');
+                        adminNav.classList.add('hidden');
+                        adminLimbahSection.classList.add('hidden');
+                    }
+                }
+            };
+        })();
+
+        /**
+         * MODULE: Navigation
+         * Handles section navigation and active state management
+         */
+        const navigation = (() => {
+            // Private variables
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('.nav__link');
+
+            // Public methods
+            return {
+                /**
+                 * Shows the specified section and updates navigation
+                 * @param {string} sectionId - The ID of the section to show
+                 */
+                showSection(sectionId) {
+                    // Hide all sections
+                    sections.forEach(section => {
+                        section.classList.remove('section--active');
+                    });
+
+                    // Show selected section
+                    const targetSection = document.getElementById(sectionId);
+                    if (targetSection) {
+                        targetSection.classList.add('section--active');
+                    }
+
+                    // Update navigation active state
+                    this.updateActiveNav(sectionId);
+                },
+
+                /**
+                 * Updates active state in navigation
+                 * @param {string} sectionId - The ID of the active section
+                 */
+                updateActiveNav(sectionId) {
+                    navLinks.forEach(link => link.classList.remove('nav__link--active'));
+
+                    if (sectionId !== 'login') {
+                        const activeNavLink = document.querySelector(`.nav__link[onclick="navigation.showSection('${sectionId}')"]`);
+                        if (activeNavLink) {
+                            activeNavLink.classList.add('nav__link--active');
+                        }
+                    }
+                }
+            };
+        })();
+
+        /**
+         * MODULE: FormHandler
+         * Handles form validation and submission
+         */
+        const formHandler = (() => {
+            // Private methods
+            const validateEmail = (email) => {
+                const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return regex.test(email);
+            };
+
+            const validatePhone = (phone) => {
+                const regex = /^[\d\s-()+]{10,}$/;
+                return regex.test(phone);
+            };
+
+            // Public methods
+            return {
+                /**
+                 * Initializes form handlers
+                 */
+                init() {
+                    const registrationForm = document.getElementById('registrationForm');
+                    if (registrationForm) {
+                        registrationForm.addEventListener('submit', this.handleRegistration.bind(this));
+                    }
+
+                    const loginForm = document.getElementById('loginForm');
+                    if (loginForm) {
+                        loginForm.addEventListener('submit', this.handleLogin.bind(this));
+                    }
+
+                    const limbahForm = document.getElementById('limbahForm');
+                    if (limbahForm) {
+                        limbahForm.addEventListener('submit', this.handleLimbahForm.bind(this));
+                    }
+                },
+
+                /**
+                 * Handles registration form submission
+                 * @param {Event} e - Form submission event
+                 */
+                handleRegistration(e) {
+                    e.preventDefault();
+
+                    const formData = new FormData(e.target);
+                    const memberData = Object.fromEntries(formData);
+
+                    if (this.validateRegistrationForm(memberData)) {
+                        this.submitRegistrationForm(memberData);
+                    }
+                },
+
+                /**
+                 * Handles login form submission
+                 * @param {Event} e - Form submission event
+                 */
+                handleLogin(e) {
+                    e.preventDefault();
+
+                    const username = document.getElementById('username').value;
+                    const password = document.getElementById('password').value;
+
+                    if (auth.login(username, password)) {
+                        this.showMessage('loginMessage', 'Login berhasil!', 'success');
+                        setTimeout(() => {
+                            navigation.showSection('beranda');
+                        }, 1500);
+                    } else {
+                        this.showMessage('loginMessage', 'Username atau password salah!', 'error');
+                    }
+                },
+
+                /**
+                 * Handles limbah form submission
+                 * @param {Event} e - Form submission event
+                 */
+                handleLimbahForm(e) {
+                    e.preventDefault();
+
+                    if (!auth.isLoggedIn()) {
+                        this.showMessage('limbahMessage', 'Anda harus login sebagai admin!', 'error');
+                        return;
+                    }
+
+                    const formData = new FormData(e.target);
+                    const limbahData = Object.fromEntries(formData);
+
+                    if (this.validateLimbahForm(limbahData)) {
+                        this.submitLimbahForm(limbahData);
+                    }
+                },
+
+                /**
+                 * Validates registration form data
+                 * @param {Object} data - Form data to validate
+                 * @returns {boolean} - Validation result
+                 */
+                validateRegistrationForm(data) {
+                    if (!data.nama || data.nama.length < 2) {
+                        this.showMessage('registrationMessage', 'Nama harus diisi dan minimal 2 karakter', 'error');
+                        return false;
+                    }
+
+                    if (!validateEmail(data.email)) {
+                        this.showMessage('registrationMessage', 'Format email tidak valid', 'error');
+                        return false;
+                    }
+
+                    if (!validatePhone(data.telepon)) {
+                        this.showMessage('registrationMessage', 'Format nomor telepon tidak valid', 'error');
+                        return false;
+                    }
+
+                    return true;
+                },
+
+                /**
+                 * Validates limbah form data
+                 * @param {Object} data - Form data to validate
+                 * @returns {boolean} - Validation result
+                 */
+                validateLimbahForm(data) {
+                    if (!data.nama_penyetor || data.nama_penyetor.length < 2) {
+                        this.showMessage('limbahMessage', 'Nama penyetor harus diisi', 'error');
+                        return false;
+                    }
+
+                    if (!data.jenis_limbah) {
+                        this.showMessage('limbahMessage', 'Jenis limbah harus dipilih', 'error');
+                        return false;
+                    }
+
+                    if (!data.berat || data.berat <= 0) {
+                        this.showMessage('limbahMessage', 'Berat harus lebih dari 0', 'error');
+                        return false;
+                    }
+
+                    return true;
+                },
+
+                /**
+                 * Submits registration form data
+                 * @param {Object} data - Data to submit
+                 */
+                submitRegistrationForm(data) {
+                    // In a real application, this would send data to a server
+                    // For demo purposes, we'll just show a success message
+                    this.showMessage('registrationMessage', 'Pendaftaran berhasil! Data Anda telah tersimpan.', 'success');
+
+                    // Reset form
+                    document.getElementById('registrationForm').reset();
+
+                    // Add to members table (for demo)
+                    this.addToMembersTable(data);
+                },
+
+                /**
+                 * Submits limbah form data
+                 * @param {Object} data - Data to submit
+                 */
+                submitLimbahForm(data) {
+                    // In a real application, this would send data to a server
+                    // For demo purposes, we'll just show a success message
+                    this.showMessage('limbahMessage', 'Data setoran sampah berhasil disimpan!', 'success');
+
+                    // Reset form
+                    document.getElementById('limbahForm').reset();
+
+                    // Add to limbah table (for demo)
+                    this.addToLimbahTable(data);
+                },
+
+                /**
+                 * Adds member data to the members table
+                 * @param {Object} data - Member data
+                 */
+                addToMembersTable(data) {
+                    const table = document.getElementById('membersTable');
+                    const newRow = table.insertRow();
+
+                    newRow.innerHTML = `
+                        <td>${data.nama}</td>
+                        <td>${data.email}</td>
+                        <td>${data.telepon}</td>
+                        <td>${document.getElementById('minat').options[document.getElementById('minat').selectedIndex].text}</td>
+                    `;
+                },
+
+                /**
+                 * Adds limbah data to the limbah table
+                 * @param {Object} data - Limbah data
+                 */
+                addToLimbahTable(data) {
+                    const table = document.getElementById('limbahTable');
+                    const newRow = table.insertRow();
+
+                    // Calculate value based on type and weight
+                    const values = {
+                        'plastik': 5000,
+                        'kertas': 3000,
+                        'organik': 1500,
+                        'logam': 8000,
+                        'kaca': 3000
+                    };
+
+                    const nilai = values[data.jenis_limbah] * data.berat;
+
+                    newRow.innerHTML = `
+                        <td>${data.nama_penyetor}</td>
+                        <td>${document.getElementById('jenis_limbah').options[document.getElementById('jenis_limbah').selectedIndex].text}</td>
+                        <td>${data.berat}</td>
+                        <td>${data.tanggal_setor}</td>
+                        <td>${nilai.toLocaleString('id-ID')}</td>
+                    `;
+                },
+
+                /**
+                 * Shows message to user
+                 * @param {string} elementId - ID of the message element
+                 * @param {string} text - Message text
+                 * @param {string} type - Message type (success/error)
+                 */
+                showMessage(elementId, text, type) {
+                    const messageElement = document.getElementById(elementId);
+                    messageElement.textContent = text;
+                    messageElement.className = `message message--${type}`;
+                    messageElement.style.display = 'block';
+
+                    // Auto-hide success messages after 5 seconds
+                    if (type === 'success') {
+                        setTimeout(() => {
+                            messageElement.style.display = 'none';
+                        }, 5000);
+                    }
+                }
+            };
+        })();
+
+        /**
+         * MODULE: Admin
+         * Handles admin-specific functionality
+         */
+        const admin = (() => {
+            return {
+                /**
+                 * Shows member management interface
+                 */
+                showMemberManagement() {
+                    if (!auth.isLoggedIn()) {
+                        navigation.showSection('login');
+                        return;
+                    }
+                    alert('Fitur Kelola Anggota akan ditampilkan di sini.');
+                },
+
+                /**
+                 * Shows activity management interface
+                 */
+                showActivityManagement() {
+                    if (!auth.isLoggedIn()) {
+                        navigation.showSection('login');
+                        return;
+                    }
+                    alert('Fitur Kelola Kegiatan akan ditampilkan di sini.');
+                },
+
+                /**
+                 * Shows reports interface
+                 */
+                showReports() {
+                    if (!auth.isLoggedIn()) {
+                        navigation.showSection('login');
+                        return;
+                    }
+                    alert('Fitur Laporan & Analitik akan ditampilkan di sini.');
+                },
+
+                /**
+                 * Shows finance management interface
+                 */
+                showFinanceManagement() {
+                    if (!auth.isLoggedIn()) {
+                        navigation.showSection('login');
+                        return;
+                    }
+                    alert('Fitur Manajemen Keuangan akan ditampilkan di sini.');
+                }
+            };
+        })();
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize modules
+            formHandler.init();
+
+            // Update UI based on login status
+            auth.updateUI();
+
+            // Show default section
+            navigation.showSection('beranda');
+        });
+    </script>
+</body>
+
+</html>
